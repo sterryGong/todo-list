@@ -6,6 +6,7 @@ import { TaskForm } from '../task/TaskForm'
 import { FloatingActionButton } from '../common/FloatingActionButton'
 import { useFilteredTasks, useFilters } from '@/store'
 import TaskList from '../task/TaskList'
+import { X } from 'lucide-react'
 
 /**
  * 应用布局组件
@@ -15,6 +16,7 @@ export default function Layout() {
   const filteredTasks = useFilteredTasks()
   const { filters } = useFilters()
   const [isTaskFormOpen, setIsTaskFormOpen] = useState(false)
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false)
 
   const getTitle = () => {
     if (filters.status === 'completed') return '已完成任务'
@@ -27,10 +29,37 @@ export default function Layout() {
 
   return (
     <div className="flex h-screen flex-col overflow-hidden">
-      <Header />
+      <Header onMenuClick={() => setIsSidebarOpen(true)} />
 
       <div className="flex flex-1 overflow-hidden">
-        <Sidebar />
+        {/* 桌面端侧边栏 */}
+        <div className="hidden md:block">
+          <Sidebar />
+        </div>
+
+        {/* 移动端侧边栏遮罩 */}
+        {isSidebarOpen && (
+          <>
+            <div
+              className="fixed inset-0 bg-black/50 z-40 md:hidden"
+              onClick={() => setIsSidebarOpen(false)}
+            />
+            {/* 移动端侧边栏 */}
+            <div className="fixed inset-y-0 left-0 z-50 w-64 md:hidden">
+              <div className="absolute top-4 right-4 md:hidden">
+                <button
+                  onClick={() => setIsSidebarOpen(false)}
+                  className="p-2 rounded-lg bg-white dark:bg-dark-800 shadow-lg"
+                  aria-label="关闭侧边栏"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
+              <Sidebar />
+            </div>
+          </>
+        )}
+
         <Main>
           <div className="mb-6">
             <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
