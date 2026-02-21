@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CSS Variables for theme */
+@layer base {
+  :root {
+    --color-background: 255 255 255;
+    --color-background-secondary: 249 250 251;
+    --color-foreground: 17 24 39;
+    --color-foreground-secondary: 75 85 99;
+    --color-border: 229 231 235;
+    --color-primary: 59 130 246;
+    --color-primary-hover: 37 99 235;
+  }
+
+  .dark {
+    --color-background: 17 24 39;
+    --color-background-secondary: 31 41 55;
+    --color-foreground: 249 250 251;
+    --color-foreground-secondary: 209 213 219;
+    --color-border: 55 65 81;
+    --color-primary: 96 165 250;
+    --color-primary-hover: 59 130 246;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-white text-gray-900 dark:bg-dark-900 dark:text-gray-100 transition-colors duration-200;
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    @apply w-2;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-gray-100 dark:bg-dark-800;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 dark:bg-dark-600 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-400 dark:bg-dark-500;
+  }
+}
+
+@layer components {
+  /* Button styles */
+  .btn {
+    @apply inline-flex items-center justify-center px-4 py-2 rounded-lg font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-primary-500 text-white hover:bg-primary-600 focus:ring-primary-500 dark:bg-primary-400 dark:hover:bg-primary-500;
+  }
+
+  .btn-secondary {
+    @apply btn bg-gray-200 text-gray-800 hover:bg-gray-300 focus:ring-gray-500 dark:bg-dark-700 dark:text-gray-200 dark:hover:bg-dark-600;
+  }
+
+  .btn-danger {
+    @apply btn bg-danger-500 text-white hover:bg-danger-600 focus:ring-danger-500;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent hover:bg-gray-100 text-gray-700 focus:ring-gray-500 dark:hover:bg-dark-800 dark:text-gray-300;
+  }
+
+  .btn-sm {
+    @apply px-3 py-1.5 text-sm;
+  }
+
+  .btn-lg {
+    @apply px-6 py-3 text-lg;
+  }
+
+  /* Input styles */
+  .input {
+    @apply w-full px-4 py-2 rounded-lg border border-gray-300 bg-white text-gray-900 placeholder-gray-400 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent dark:border-dark-600 dark:bg-dark-800 dark:text-gray-100 dark:placeholder-gray-500;
+  }
+
+  /* Card styles */
+  .card {
+    @apply bg-white rounded-xl shadow-sm border border-gray-200 dark:bg-dark-800 dark:border-dark-700;
+  }
+
+  /* Checkbox styles */
+  .checkbox {
+    @apply w-5 h-5 rounded border-2 border-gray-300 text-primary-500 focus:ring-2 focus:ring-primary-500 focus:ring-offset-0 transition-colors duration-200 dark:border-dark-600 dark:checked:bg-primary-500;
+  }
+}
